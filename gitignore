@@ -1,0 +1,94 @@
+# =====================================================================
+# j1939-diag-fw-demo  -  .gitignore
+# STM32CubeIDE (C/ARM) + unit test trên PC + tool Python
+# =====================================================================
+
+# ---------- STM32CubeIDE: thư mục build ----------
+# Mỗi project nằm trong cubeide/<ten_project>/
+**/Debug/
+**/Release/
+**/build/
+**/cmake-build-*/
+
+# ---------- STM32CubeIDE: file sinh ra khi build ----------
+*.o
+*.obj
+*.a
+*.elf
+*.hex
+*.map
+*.list
+*.lst
+*.su
+*.cyclo
+*.d
+*.srec
+*.bin.tmp
+
+# File .bin nạp thử cho HYD (images/hyd_v*.bin) CỐ Ý được commit,
+# nên KHÔNG ignore *.bin toàn cục. Chỉ ignore .bin trong thư mục build:
+# (đã nằm trong **/Debug/ và **/Release/ ở trên)
+
+# ---------- STM32CubeIDE: metadata workspace / cục bộ ----------
+.metadata/
+.settings/
+RemoteSystemsTempFiles/
+.sc/
+*.launch.bak
+*.swp
+*~
+
+# Cấu hình debug cá nhân (đường dẫn máy bạn). Muốn chia sẻ thì bỏ dòng này.
+*.launch
+
+# GIỮ LẠI (không ignore): .project, .cproject, *.ioc, .mxproject,
+# *.ld (linker script), Core/, Drivers/ do Cube sinh ra.
+
+# ---------- Unit test trên PC (tests/) ----------
+tests/build/
+tests/*.exe
+tests/*.out
+tests/test_runner
+tests/*.gcda
+tests/*.gcno
+tests/*.gcov
+*.dSYM/
+
+# ---------- Python (tool/) ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+dist/
+
+# ---------- Log, capture bus CAN, file tạm ----------
+*.log
+*.blf
+*.trc
+*.asc
+captures/
+logs/
+*.tmp
+*.bak
+
+# ---------- IDE / editor khác ----------
+.vscode/
+.idea/
+*.sublime-workspace
+
+# ---------- Hệ điều hành ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Bí mật (phòng khi sau này thêm key/seed) ----------
+*.pem
+*.key
+.env
