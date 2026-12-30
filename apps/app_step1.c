@@ -25,10 +25,10 @@ void app_step1_init(CAN_HandleTypeDef *h)
     if (can_drv_init(h, APP_CAN_MODE)) {
         printf("can_drv_init OK, mode=%s\n",
                (APP_CAN_MODE == CAN_MODE_LOOPBACK) ? "LOOPBACK" : "NORMAL");
-        HAL_GPIO_WritePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin, GPIO_PIN_SET);
+        HAL_GPIO_WritePin(LD3_GPIO_Port, LD3_Pin, GPIO_PIN_SET);
     } else {
         printf("can_drv_init FAILED\n");
-        HAL_GPIO_WritePin(LED_RED_GPIO_Port, LED_RED_Pin, GPIO_PIN_SET);
+        HAL_GPIO_WritePin(LD4_GPIO_Port, LD4_Pin, GPIO_PIN_SET);
     }
 }
 
@@ -58,9 +58,9 @@ void app_step1_loop(void)
     /* (2) In và xử lý mọi frame nhận được. */
     while (can_drv_recv(&rx)) {
         print_frame("RX", &rx);
-        HAL_GPIO_TogglePin(LED_BLUE_GPIO_Port, LED_BLUE_Pin);
+        HAL_GPIO_TogglePin(LD5_GPIO_Port, LD5_Pin);
         if (rx.ext && rx.id == TEST_CMD_ID && rx.dlc >= 1) {
-            HAL_GPIO_WritePin(LED_ORANGE_GPIO_Port, LED_ORANGE_Pin,
+            HAL_GPIO_WritePin(LD5_GPIO_Port, LD5_Pin,
                               rx.data[0] ? GPIO_PIN_SET : GPIO_PIN_RESET);
         }
     }
